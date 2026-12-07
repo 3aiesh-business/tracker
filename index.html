@@ -108,6 +108,7 @@ nav button svg{width:21px;height:21px;display:block}
 .cal .wd{font-size:11px;color:var(--muted);text-align:center;font-weight:700;padding-bottom:2px}
 .cal button{aspect-ratio:1/1;border:1px solid var(--line);background:#fff;border-radius:11px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0}
 .cal button.blank{border:0;background:none;pointer-events:none}
+.cal button.future{opacity:.4;background:#fafbfc;cursor:default}
 .cal button .d{line-height:1}
 .cal button .sd{width:6px;height:6px;border-radius:50%;background:#e3e6ec}
 .cal button.today{outline:2px solid var(--accent);outline-offset:1px}
@@ -915,6 +916,10 @@ nav button svg{width:21px;height:21px;display:block}
     var tk=todayKey();
     for(var i=1;i<=days;i++){
       var k=calY+"-"+pad(calM+1)+"-"+pad(i);
+      if(k>tk){
+        html+='<button class="future" disabled tabindex="-1"><span class="d">'+i+'</span><span class="sd"></span></button>';
+        continue;
+      }
       var s=dayScore(k), has=hasData(k), inf=scoreInfo(s,has);
       var cls="s"+inf.lvl;
       if(k===tk) cls+=" today";
