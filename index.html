@@ -46,7 +46,8 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.2px}
 .btn.ghost{background:#eef0f5;color:var(--ink);font-weight:600;padding:10px 14px;min-height:44px;font-size:14px}
 .btn.sm{padding:8px 12px;min-height:40px;font-size:14px;border-radius:12px}
 .add{display:flex;gap:8px;margin-bottom:14px}
-.add input{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 14px;font:inherit;min-height:52px;color:var(--ink)}
+.add .btn,.add button{flex:none}
+.add input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 14px;font:inherit;min-height:52px;color:var(--ink)}
 .add input:focus{outline:2px solid #dcd9fb;border-color:#c9c4f7}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
 .stepper .val{font-size:30px;font-weight:800;letter-spacing:-.5px}
@@ -62,7 +63,7 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.2px}
 .task .del{background:none;border:0;color:#b9bfcc;font-size:20px;line-height:1;padding:8px;cursor:pointer}
 .carry{font-size:11px;color:var(--accent);background:#eef0ff;border-radius:8px;padding:1px 7px;margin-inline-start:6px;font-weight:600}
 .editrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.editrow input{flex:1;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;min-height:48px;background:#fff;color:var(--ink)}
+.editrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;min-height:48px;background:#fff;color:var(--ink)}
 .editrow .del{background:#fff2f2;border:1px solid #ffd9d9;color:#d64545;border-radius:12px;width:48px;height:48px;font-size:20px;line-height:1;cursor:pointer}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 6px}
@@ -265,7 +266,8 @@ nav button.on .dot{opacity:1}
       var kk=shiftKey(k,-j), v=dayScore(kk);
       var pp=kk.split("-"), dd2=new Date(+pp[0],+pp[1]-1,+pp[2]);
       var lab = j===0 ? "النهاردة" : WEEK_SHORT[dd2.getDay()];
-      bars+='<div class="bcol" title="'+v+'%"><div class="btrack"><div class="bfill" style="height:'+Math.max(v,3)+'%"></div></div><span class="blab">'+lab+'</span></div>';
+      var hh = v>0 ? Math.max(v,6) : 0;
+      bars+='<div class="bcol" title="'+v+'%"><div class="btrack"><div class="bfill" style="height:'+hh+'%"></div></div><span class="blab">'+lab+'</span></div>';
     }
     document.getElementById("weekBars").innerHTML=bars;
   }
@@ -309,7 +311,7 @@ nav button.on .dot{opacity:1}
       var kk=shiftKey(k,-j), dd=state.days[kk];
       var v=(dd && dd.sleep!=null)? dd.sleep : null;
       var lab = j===1? "امبارح" : (j===2? "قبل امبارح" : kk.slice(8)+"/"+kk.slice(5,7));
-      html+='<div class="night"><span>'+lab+'</span><b>'+(v==null? "—" : v+" س")+'</b></div>';
+      html+='<div class="night"><span>'+lab+'</span><b>'+(v==null? "–" : v+" س")+'</b></div>';
     }
     document.getElementById("nights").innerHTML=html;
   }
